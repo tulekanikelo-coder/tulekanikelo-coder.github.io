@@ -4,17 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tuleka Nikelo | Junior Developer</title>
-  <meta name="description" content="Junior developer in Cape Town building Android apps and web tools with Kotlin, JavaScript and Node.js.">
-  <meta property="og:title" content="Tuleka Nikelo | Junior Developer">
-  <meta property="og:description" content="Android apps, a browser-based planner and an arcade game. See my projects and get in touch.">
-  <meta property="og:type" content="website">
+  <meta name="description" content="Junior developer in Cape Town building Android apps, web tools and games with Kotlin and JavaScript.">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js');</script>
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#projects">Skip to projects</a>
-
   <header class="site-header">
     <nav aria-label="Main">
       <a class="brand" href="#top">Tuleka Nikelo</a>
@@ -23,153 +19,93 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li><button id="theme" type="button" aria-pressed="false">Light mode</button></li>
       </ul>
     </nav>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <p class="eyebrow">Junior developer · Cape Town, South Africa</p>
-      <h1>Hi, I'm <span class="gradient-text">Tuleka</span>. I build Android apps and web tools.</h1>
-      <p class="lead">I enjoy turning everyday South African problems into small, working software. I'm looking for my first junior developer role.</p>
-      <div class="actions">
-        <a class="button" href="#projects">See my projects</a>
-        <a class="button secondary" href="mailto:tulekanikelo@gmail.com">Email me</a>
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <p class="status">Junior developer in Cape Town, open to work</p>
+        <h1>I build <span id="typed" class="typed">Android apps</span><span class="caret" aria-hidden="true"></span></h1>
+        <p class="lead">I turn everyday South African problems, like load shedding, into small software that works. Kotlin on Android, JavaScript on the web, tests included.</p>
+        <div class="actions">
+          <a class="button" href="#projects">See my projects</a>
+          <a class="button ghost" href="mailto:tulekanikelo@gmail.com">Email me</a>
+        </div>
       </div>
+      <img class="portrait" src="images/profile.svg" alt="Portrait of Tuleka Nikelo" width="280" height="280">
     </section>
+
+    <section class="stats" aria-label="At a glance">
+      <div><b data-count="4">0</b><span>projects on GitHub</span></div>
+      <div><b data-count="13">0</b><span>automated tests written</span></div>
+      <div><b data-count="2">0</b><span>platforms: Android and web</span></div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="track">
+      <span>Kotlin</span><span>Jetpack Compose</span><span>JavaScript</span><span>Node.js</span><span>Express</span><span>Git</span><span>REST APIs</span><span>Unit testing</span>
+      <span>Kotlin</span><span>Jetpack Compose</span><span>JavaScript</span><span>Node.js</span><span>Express</span><span>Git</span><span>REST APIs</span><span>Unit testing</span>
+    </div></div>
 
     <section id="about">
       <h2>About</h2>
-      <p>
-        I recently finished my studies and I'm building a portfolio of projects I can talk about in detail.
-        I work with Kotlin and Jetpack Compose on Android, and with JavaScript, Node.js and Express on the web.
-        I care about code that is tested, readable and easy to run.
-      </p>
-      <p>
-        REPLACE: add one or two sentences about what you want to do next, for example the kind of team
-        or product you would like to join.
-      </p>
+      <p>I recently finished my studies and I'm building a portfolio of projects I can explain line by line. I care about code that is tested, readable and easy to run. REPLACE: add one sentence about the kind of team you want to join.</p>
     </section>
 
     <section id="projects">
       <h2>Projects</h2>
       <div class="grid">
-
-        <article class="card">
-          <!-- To add a screenshot: put the file in an "images" folder, then remove these comment markers.
-          <img src="images/planner.png" alt="Screenshot of the Load-Shedding Planner showing upcoming outage slots" loading="lazy">
-          -->
+        <article class="card reveal">
+          <img src="images/planner.svg" alt="Illustration of the Load-Shedding Planner timeline" width="800" height="500" loading="lazy">
           <h3>Load-Shedding Planner</h3>
-          <p>
-            A web app where you pick your area, see upcoming outage slots, get reminders 60 and 15 minutes
-            before power goes off, and see ideas for what to do in each window.
-          </p>
-          <ul class="tags">
-            <li>JavaScript</li><li>Node.js</li><li>Express</li><li>Web Push</li><li>REST API</li>
-          </ul>
-          <p class="note">
-            Built with a swappable data layer: a simulator for demos and the EskomSePush API for real data,
-            because load shedding has been suspended since May 2025. Includes unit tests.
-          </p>
-          <div class="card-links">
-            <a href="https://github.com/tulekanikelo-coder/loadshedding-planner" target="_blank" rel="noopener">Code</a>
-          </div>
+          <p>Pick your area, see upcoming outage slots, get reminders 60 and 15 minutes before, and see what to do in each window.</p>
+          <p class="note">Swappable data layer: a simulator for demos, the EskomSePush API for real data. Unit tested.</p>
+          <ul class="tags"><li>JavaScript</li><li>Node.js</li><li>Express</li><li>Web Push</li></ul>
+          <a class="more" href="https://github.com/tulekanikelo-coder/loadshedding-planner" target="_blank" rel="noopener">View code on GitHub</a>
         </article>
-
-        <article class="card">
-          <!--
-          <img src="images/blackout.png" alt="Screenshot of Beat the Blackout gameplay with a darkening room" loading="lazy">
-          -->
+        <article class="card reveal">
+          <img src="images/blackout.svg" alt="Illustration of Beat the Blackout gameplay" width="800" height="500" loading="lazy">
           <h3>Beat the Blackout</h3>
-          <p>
-            An Android arcade game. Collect batteries before the lights go out, grab candles for extra time,
-            and dodge sparks. Levels get harder, and you earn stars, scores and badges.
-          </p>
-          <ul class="tags">
-            <li>Kotlin</li><li>Jetpack Compose</li><li>Canvas</li><li>Unit tests</li>
-          </ul>
-          <p class="note">
-            The game rules live in a plain Kotlin engine with no UI code, so they are easy to test.
-            Progress is saved on the device.
-          </p>
-          <div class="card-links">
-            <a href="https://github.com/tulekanikelo-coder/BeatTheBlackout" target="_blank" rel="noopener">Code</a>
-          </div>
+          <p>An Android arcade game: collect batteries before the lights go out, dodge sparks, earn stars and badges.</p>
+          <p class="note">Game rules live in a plain Kotlin engine with its own unit tests.</p>
+          <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Canvas</li></ul>
+          <a class="more" href="https://github.com/tulekanikelo-coder/BeatTheBlackout" target="_blank" rel="noopener">View code on GitHub</a>
         </article>
-
-        <article class="card">
-          <!--
-          <img src="images/mzansilingo.png" alt="Screenshot of the MzansiLingo app" loading="lazy">
-          -->
+        <article class="card reveal">
+          <img src="images/mzansilingo.svg" alt="Illustration of the MzansiLingo app" width="800" height="500" loading="lazy">
           <h3>MzansiLingo</h3>
-          <p>
-            REPLACE: one or two sentences on what the app does and who it is for.
-          </p>
-          <ul class="tags">
-            <li>Kotlin</li><li>Android</li><li>REPLACE: other tech</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://github.com/tulekanikelo-coder/MzansiLingo" target="_blank" rel="noopener">Code</a>
-          </div>
+          <p>REPLACE: what the app does and who it is for.</p>
+          <ul class="tags"><li>Kotlin</li><li>Android</li></ul>
+          <a class="more" href="https://github.com/tulekanikelo-coder/MzansiLingo" target="_blank" rel="noopener">View code on GitHub</a>
         </article>
-
-        <article class="card">
-          <!--
-          <img src="images/giftofthegivers.png" alt="Screenshot of the Gift of the Givers app" loading="lazy">
-          -->
+        <article class="card reveal">
+          <img src="images/giftofthegivers.svg" alt="Illustration of the Gift of the Givers app" width="800" height="500" loading="lazy">
           <h3>Gift of the Givers</h3>
-          <p>
-            REPLACE: one or two sentences on what the app does.
-          </p>
-          <ul class="tags">
-            <li>REPLACE: tech used</li>
-          </ul>
-          <p class="note">
-            Team project. REPLACE: say which parts you built.
-          </p>
-          <div class="card-links">
-            <a href="https://github.com/tulekanikelo-coder/GiftOftheGivers" target="_blank" rel="noopener">Code</a>
-          </div>
+          <p>REPLACE: what the app does.</p>
+          <p class="note">Team project. REPLACE: the parts you built.</p>
+          <ul class="tags"><li>REPLACE</li></ul>
+          <a class="more" href="https://github.com/tulekanikelo-coder/GiftOftheGivers" target="_blank" rel="noopener">View code on GitHub</a>
         </article>
-
       </div>
     </section>
 
     <section id="skills">
       <h2>Skills</h2>
-      <p class="muted">Things I have used in the projects above.</p>
-      <div class="skills">
-        <div>
-          <h3>Languages</h3>
-          <p>Kotlin, JavaScript, HTML, CSS</p>
-        </div>
-        <div>
-          <h3>Frameworks and tools</h3>
-          <p>Jetpack Compose, Node.js, Express, Android Studio, VS Code</p>
-        </div>
-        <div>
-          <h3>Practices</h3>
-          <p>Git and GitHub, unit testing, REST APIs, responsive design</p>
-        </div>
-      </div>
+      <p>Languages: Kotlin, JavaScript, HTML, CSS. Tools: Jetpack Compose, Node.js, Express, Git, Android Studio. Practices: unit testing, REST APIs, responsive design.</p>
     </section>
 
     <section id="contact">
       <h2>Contact</h2>
-      <p>I'm open to junior developer roles and internships. The quickest way to reach me is email.</p>
-      <ul class="contact-list">
+      <p>I'm looking for a junior developer role or internship. Email is quickest.</p>
+      <ul class="contact">
         <li><a href="mailto:tulekanikelo@gmail.com">tulekanikelo@gmail.com</a></li>
         <li><a href="https://github.com/tulekanikelo-coder" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/REPLACE-YOUR-PROFILE" target="_blank" rel="noopener">LinkedIn</a></li>
-        <!-- After you add your CV to this folder, remove these comment markers:
-        <li><a href="Tuleka-Nikelo-CV.pdf" target="_blank" rel="noopener">Download my CV (PDF)</a></li>
-        -->
       </ul>
     </section>
   </main>
-
-  <footer>
-    <p>© 2026 Tuleka Nikelo</p>
-  </footer>
+  <footer><p>© 2026 Tuleka Nikelo</p></footer>
 </body>
 </html>
